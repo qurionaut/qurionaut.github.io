@@ -97,6 +97,52 @@ hr {
   color: var(--muted);
 }
 
+.hero .logo {
+  width: min(320px, 80vw);
+  height: auto;
+  border-radius: 0;
+}
+
+.tagline {
+  font-size: 18px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+  text-align: left;
+}
+
+.feature {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.feature h2 {
+  font-size: 16px;
+  margin: 6px 0 4px;
+}
+
+.feature p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.emoji {
+  font-size: 24px;
+}
+
+.disclosure {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 32px;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
