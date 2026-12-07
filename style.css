@@ -87,12 +87,6 @@ hr {
   padding-top: 12vh;
 }
 
-.hero img {
-  width: 96px;
-  height: 96px;
-  border-radius: 22px;
-}
-
 .hero p {
   color: var(--muted);
 }
