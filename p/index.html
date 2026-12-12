@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>INKEY · Ver producto</title>
+  <meta name="description" content="Mira este producto y su mejor precio en INKEY, el comparador de precios de juegos, libros, vinilos, LEGO y Funko." />
+  <meta property="og:title" content="INKEY: Price Tracker" />
+  <meta property="og:description" content="Mira este producto y su mejor precio en INKEY." />
+  <meta property="og:image" content="https://qurionaut.github.io/icon.png" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="../icon.png" />
+  <link rel="stylesheet" href="../style.css?v=3" />
+</head>
+<body>
+  <!--
+    Página de los enlaces que se comparten desde la app: https://qurionaut.github.io/p/?id=<id>&t=<título>.
+    Con la app instalada, iPhone y Android abren directamente la ficha en la app (enlaces universales,
+    ver .well-known/) y esta página no llega a verse. Sin ella, o desde un ordenador, se ve esta página.
+  -->
+  <main class="hero product">
+    <img class="logo" src="../logo-mark.png" alt="INKEY" width="273" height="192" />
+    <p class="kicker" id="kicker">Te han compartido un producto</p>
+    <h1 id="title">INKEY</h1>
+    <p id="lead">Ábrelo en INKEY para ver su mejor precio en cada tienda.</p>
+
+    <div class="actions">
+      <a class="button primary" id="open" href="#">Abrir en INKEY</a>
+    </div>
+    <p class="small" id="noapp">¿Aún no tienes la app? Muy pronto en App Store y Google Play.</p>
+    <div class="links" id="stores" hidden></div>
+
+    <div class="links">
+      <a class="card" href="../">INKEY</a>
+    </div>
+  </main>
+
+  <script>
+    // Fichas de la app en las tiendas. La de App Store se rellena al publicarla:
+    // 'https://apps.apple.com/app/id<número de la app>' (lo da App Store Connect).
+    var STORE_IOS = 'https://apps.apple.com/app/id6846448694';
+    var STORE_ANDROID = 'https://play.google.com/store/apps/details?id=com.gameprice.app';
+
+    var q = new URLSearchParams(location.search);
+    var id = q.get('id') || '';
+    var title = (q.get('t') || '').slice(0, 160);
+    var ua = navigator.userAgent;
+    var android = /Android/i.test(ua);
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var en = !/^es\b/i.test(navigator.language || 'es');
+
+    var text = en
+      ? { kicker: 'Someone shared a product with you', lead: 'Open it in INKEY to see its best price in every store.', open: 'Open in INKEY', noapp: "Don't have the app yet? Coming soon to the App Store and Google Play.", page: 'INKEY · View product' }
+      : null;
+    if (text) {
+      document.documentElement.lang = 'en';
+      document.getElementById('kicker').textContent = text.kicker;
+      document.getElementById('lead').textContent = text.lead;
+      document.getElementById('open').textContent = text.open;
+      document.getElementById('noapp').textContent = text.noapp;
+      document.title = text.page;
+    }
+    if (title) {
+      document.getElementById('title').textContent = title;
+      document.title = title + ' · INKEY';
+    }
+
+    // Abrir la ficha en la app. En Android, con un intent: si no está instalada, lleva a Google Play.
+    var path = 'game/' + encodeURIComponent(id);
+    var open = document.getElementById('open');
+    if (!id) open.hidden = true;
+    else open.href = android
+      ? 'intent://' + path + '#Intent;scheme=gameprice;package=com.gameprice.app;S.browser_fallback_url=' + encodeURIComponent(STORE_ANDROID) + ';end'
+      : 'gameprice://' + path;
+
+    // Botones de las tiendas (en el ordenador salen los dos; en el móvil, el suyo).
+    var stores = document.getElementById('stores');
+    var showIos = STORE_IOS && !android;
+    var showAndroid = STORE_ANDROID && !ios;
+    if (showIos || showAndroid) {
+      document.getElementById('noapp').hidden = true;
+      stores.hidden = false;
+      if (showIos) stores.insertAdjacentHTML('beforeend', '<a class="card" href="' + STORE_IOS + '">App Store</a>');
+      if (showAndroid) stores.insertAdjacentHTML('beforeend', '<a class="card" href="' + STORE_ANDROID + '">Google Play</a>');
+    }
+
+    // Quien no tiene la app va directo a su ficha en la tienda. Con la app instalada,
+    // el móvil abre la app con el enlace y esta página no llega a cargarse.
+    // · iPhone: si la página carga es que no está instalada → App Store.
+    // · Android: el intent abre la app si está; si no, Chrome lleva a Google Play.
+    if (id) {
+      if (ios && STORE_IOS) location.replace(STORE_IOS);
+      else if (android && STORE_ANDROID) location.href = open.href;
+    }
+  </script>
+</body>
+</html>
