@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["B2K45MD4LZ.com.gameprice.app"],
+        "components": [{ "/": "/p/*", "comment": "Productos compartidos desde la app" }]
+      }
+    ]
+  }
+}
