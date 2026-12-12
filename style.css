@@ -92,7 +92,8 @@ hr {
 }
 
 .hero .logo {
-  width: min(320px, 80vw);
+  /* La K con la etiqueta (logo-mark.png, 273 × 192). */
+  width: min(180px, 50vw);
   height: auto;
   border-radius: 0;
 }
@@ -147,4 +148,40 @@ hr {
 
 .card {
   text-decoration: none;
+}
+
+/* Página de un producto compartido (p/). */
+.product h1 {
+  margin: 8px auto 12px;
+  max-width: 560px;
+}
+
+.kicker {
+  margin: 28px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.actions {
+  margin: 24px 0 12px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.button.primary {
+  background: linear-gradient(90deg, #9b7bff, #6b8cff);
+  color: #fff;
+}
+
+.small {
+  font-size: 13px;
 }
